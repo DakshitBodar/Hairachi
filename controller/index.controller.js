@@ -18,7 +18,7 @@ exports.addAdmin = async (req, res) => {
 
 exports.viewAdmin = async (req, res) => {
     try {
-        let admin = await Admin.find();
+        let admin = await Admin.find().populate("adminId", "adminName");
 
         return res.status(200).json({ message: ' Admins ', admin });
     } catch (error) {
